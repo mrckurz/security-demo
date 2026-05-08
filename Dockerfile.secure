@@ -1,0 +1,27 @@
+# Hardened version of Dockerfile -- shown after the vulnerability scan.
+# Build with:  docker build -f Dockerfile.secure -t my-tweet-app:secure .
+
+FROM python:3.12-alpine AS base
+
+# Run as non-root
+RUN addgroup -S app && adduser -S app -G app
+
+WORKDIR /usr/src/app
+
+# Install only what we need, no cache
+COPY requirements.secure.txt requirements.txt
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+COPY templates/ ./templates/
+
+# Drop privileges
+USER app
+
+EXPOSE 5001
+
+HEALTHCHECK --interval=30s --timeout=3s \
+    CMD wget -q -O - http://localhost:5001/ >/dev/null 2>&1 || exit 1
+
+CMD ["python", "app.py"]

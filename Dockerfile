@@ -1,30 +1,25 @@
-# use Alpine as base
-FROM alpine:3.11
+# INTENTIONALLY INSECURE -- security demo for trivy / grype scanning
+# DO NOT USE IN PRODUCTION
 
-# Maintainer
-Maintainer "Marc Kurz"
+# Old base image with many known CVEs
+FROM python:3.9-alpine3.13
 
-# Label Alerting
-LABEL alert="marc.kurz@fh-hagenberg.at"
+LABEL maintainer="marc.kurz@fh-hagenberg.at"
 
-# Install python and pip
-RUN apk add --update py2-pip
+# Hard-coded secret -- caught by trivy filesystem secret scan
+ENV API_TOKEN="ghp_FAKE_token_for_demo_AAAAAAAAAAAAAAAAAA"
 
-# Upgrade pip
-RUN pip install --upgrade pip
+WORKDIR /usr/src/app
 
-# Install Python modules needed by the app
-COPY requirements.txt /usr/src/app/
-RUN pip install --no-cache-dir -r /usr/src/app/requirements.txt
+# Install python deps with pinned vulnerable versions
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy files required for the app to RUN
-COPY app.py /usr/src/app/
-COPY templates/index.html /usr/src/app/templates/
+# Copy app
+COPY app.py .
+COPY templates/ ./templates/
 
-#Expose the app on Flask default
 EXPOSE 5001
 
-# Run the application
-CMD ["python", "/usr/src/app/app.py"]
-
-ENTRYPOINT ["python", "/usr/src/app/app.py"]
+# Runs as root -- trivy/dockle warning
+CMD ["python", "app.py"]

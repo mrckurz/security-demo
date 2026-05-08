@@ -1,1 +1,16 @@
 result.json
+trivy-policies/
+
+# Lecturer-only artefacts (don't push)
+cheat-sheet.pdf
+
+# Scan outputs
+*.sarif
+trivy.json
+grype.json
+sbom.json
+
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc

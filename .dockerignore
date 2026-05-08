@@ -1,0 +1,12 @@
+.git
+.gitignore
+README.md
+cheat-sheet.pdf
+make-cheat-sheet.py
+Makefile
+trivy-policies/
+result.json
+k8s/
+*.md
+Dockerfile.secure
+requirements.secure.txt

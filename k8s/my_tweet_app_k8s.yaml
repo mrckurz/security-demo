@@ -1,0 +1,54 @@
+# INTENTIONALLY INSECURE -- security demo for `trivy config` / `trivy k8s`
+# DO NOT USE IN PRODUCTION
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-tweet-app
+  labels:
+    app: my-tweet-app
+spec:
+  type: NodePort
+  ports:
+    - port: 5001
+      targetPort: 5001
+      nodePort: 35001
+  selector:
+    app: my-tweet-app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-tweet-app
+spec:
+  selector:
+    matchLabels:
+      app: my-tweet-app
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: my-tweet-app
+    spec:
+      containers:
+        - name: my-tweet-app
+          # mutable tag, no digest -- trivy KSV finding
+          image: my-tweet-app:demo
+          ports:
+            - containerPort: 5001
+          # plenty of misconfigurations on purpose:
+          # - runs as root (runAsNonRoot: false)
+          # - no readOnlyRootFilesystem
+          # - no resource limits
+          # - no liveness/readiness probes
+          # - allowPrivilegeEscalation defaults to true
+          # - all linux capabilities NOT dropped
+          securityContext:
+            privileged: false
+            runAsNonRoot: false
+          # Plain-text "secret" passed as env var -- secret scanner will pick it up
+          env:
+            - name: API_TOKEN
+              value: "ghp_FAKE_token_for_demo_AAAAAAAAAAAAAAAAAA"
+            - name: DB_PASSWORD
+              value: "supersecret123"

@@ -1,1 +1,4 @@
-flask
+Flask==0.12.2
+Jinja2==2.10
+Werkzeug==0.14.1
+itsdangerous==0.24
