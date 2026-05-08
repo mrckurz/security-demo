@@ -3,6 +3,7 @@ trivy-policies/
 
 # Lecturer-only artefacts (don't push)
 cheat-sheet.pdf
+make-cheat-sheet.py
 
 # Scan outputs
 *.sarif
