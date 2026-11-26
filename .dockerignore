@@ -9,4 +9,3 @@ result.json
 k8s/
 *.md
 Dockerfile.secure
-requirements.secure.txt
