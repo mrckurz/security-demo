@@ -7,7 +7,7 @@ Schwachstellen und Fehlkonfigurationen scannt.
 > Alles in diesem Repo (Image, Dockerfile, k8s YAML, hard-coded Secrets) ist
 > **mit Absicht kaputt**. Bitte nicht in echten Projekten so übernehmen.
 
-## Was lernt ihr hier?
+## Was wird hier gezeigt?
 
 Drei Ebenen, die im echten Leben angegriffen werden — und drei Scans dazu:
 
@@ -49,7 +49,7 @@ make scan-grype-secure
 
 `make help` zeigt alle Targets.
 
-## Worauf ihr in der Ausgabe achten solltet
+## Worauf Sie in der Ausgabe achten sollten
 
 - **Secrets:** Trivy meldet im `Dockerfile` ein `API_TOKEN` (gefälschter
   GitHub-PAT) — *niemals* Secrets als ENV oder im Image hardcoden.
@@ -63,13 +63,13 @@ make scan-grype-secure
 
 ## Aufgaben (zum Selbermachen)
 
-1. Vergleicht `Dockerfile` und `Dockerfile.secure`. Welche drei Änderungen halten
-   ihr für am wirkungsvollsten?
-2. Lasst `make scan-image-secure` laufen. Welche Findings bleiben übrig und warum?
-3. Schreibt einen GitHub-Actions-Job, der Trivy beim Push laufen lässt und das
+1. Vergleichen Sie `Dockerfile` und `Dockerfile.secure`. Welche drei Änderungen halten
+   Sie für am wirkungsvollsten?
+2. Lassen Sie `make scan-image-secure` laufen. Welche Findings bleiben übrig und warum?
+3. Schreiben Sie einen GitHub-Actions-Job, der Trivy beim Push laufen lässt und das
    Build bei `--severity CRITICAL` aborted (Hint: `--exit-code 1`).
-4. Tauscht in `requirements.txt` `Flask==0.12.2` gegen die aktuelle Version aus
-   und scannt erneut. Wie viele CVEs verschwinden?
+4. Tauschen Sie in `requirements.txt` `Flask==0.12.2` gegen die aktuelle Version aus
+   und scannen Sie erneut. Wie viele CVEs verschwinden?
 
 ## Aufräumen
 
